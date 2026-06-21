@@ -1,0 +1,15 @@
+export const API_ENDPOINTS = {
+  authLogin: '/auth/login',
+  authMe: '/auth/me',
+  dashboardStats: '/dashboard/stats',
+  blogs: '/blogs',
+  blogById: (id: string) => `/blogs/${id}`,
+  projects: '/projects',
+  projectById: (id: string) => `/projects/${id}`,
+  services: '/services',
+  serviceById: (id: string) => `/services/${id}`,
+  team: '/team',
+  teamById: (id: string) => `/team/${id}`,
+  messages: '/messages',
+  messageById: (id: string) => `/messages/${id}`,
+} as const;

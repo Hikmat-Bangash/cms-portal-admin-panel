@@ -1,0 +1,76 @@
+<div class="form-page">
+  <mat-card class="form-page__card">
+    <h1 class="form-page__title">{{ isEditMode ? 'Edit Team Member' : 'New Team Member' }}</h1>
+
+    @if (loading()) {
+      <div class="table-state">
+        <mat-spinner diameter="36" />
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" />
+            @if (form.controls.name.invalid && form.controls.name.touched) {
+              <mat-error>Name is required (min 2 characters).</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Role</mat-label>
+            <input matInput formControlName="role" />
+            @if (form.controls.role.invalid && form.controls.role.touched) {
+              <mat-error>Role is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Bio</mat-label>
+          <textarea matInput formControlName="bio" rows="3"></textarea>
+          @if (form.controls.bio.invalid && form.controls.bio.touched) {
+            <mat-error>Bio is required (max 300 characters).</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" />
+            @if (form.controls.email.invalid && form.controls.email.touched) {
+              <mat-error>A valid email is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Photo URL</mat-label>
+            <input matInput formControlName="imageUrl" placeholder="https://..." />
+            @if (form.controls.imageUrl.invalid && form.controls.imageUrl.touched) {
+              <mat-error>Photo URL is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>LinkedIn (optional)</mat-label>
+            <input matInput formControlName="linkedIn" placeholder="https://linkedin.com/..." />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Twitter (optional)</mat-label>
+            <input matInput formControlName="twitter" placeholder="https://twitter.com/..." />
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancel()">Cancel</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">
+            {{ submitting() ? 'Saving...' : isEditMode ? 'Update Member' : 'Add Member' }}
+          </button>
+        </div>
+      </form>
+    }
+  </mat-card>
+</div>

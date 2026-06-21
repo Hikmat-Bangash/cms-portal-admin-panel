@@ -1,0 +1,64 @@
+<app-list-toolbar
+  title="Blog Posts"
+  addLabel="New Post"
+  searchPlaceholder="Search by title, category, author..."
+  (search)="onSearch($event)"
+  (add)="addNew()"
+/>
+
+<div class="table-wrapper">
+  @if (loading()) {
+    <div class="table-state">
+      <mat-spinner diameter="36" />
+    </div>
+  } @else if (items().length === 0) {
+    <p class="table-state">No blog posts found.</p>
+  } @else {
+    <table mat-table [dataSource]="items()">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let post">{{ post.title }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>Category</th>
+        <td mat-cell *matCellDef="let post">{{ post.category }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let post">
+          <span class="badge" [class.badge--success]="post.status === 'published'">{{ post.status }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="publishedAt">
+        <th mat-header-cell *matHeaderCellDef>Published</th>
+        <td mat-cell *matCellDef="let post">{{ post.publishedAt | date: 'mediumDate' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let post">
+          <button mat-icon-button (click)="edit(post.id)" aria-label="Edit post">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteItem(post.id, post.title)" aria-label="Delete post">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+
+    <mat-paginator
+      [length]="total()"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[5, 10, 25]"
+      (page)="onPage($event)"
+    />
+  }
+</div>

@@ -1,1 +1,126 @@
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.table-wrapper {
+  background: #fff;
+  border-radius: 8px;
+  overflow-x: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.table-wrapper table {
+  width: 100%;
+}
+
+.table-state {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 0;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  background: #eceff1;
+  color: #455a64;
+
+  &--success {
+    background: #c8e6c9;
+    color: #1b5e20;
+  }
+
+  &--warn {
+    background: #ffe0b2;
+    color: #e65100;
+  }
+}
+
+.snackbar-success {
+  --mdc-snackbar-container-color: #2e7d32;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.snackbar-error {
+  --mdc-snackbar-container-color: #c62828;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.form-page {
+  max-width: 720px;
+}
+
+.form-page__card {
+  padding: 1.5rem;
+}
+
+.form-page__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.form-field--full {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  mat-form-field {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+.form-checkbox {
+  display: block;
+  margin: 0.25rem 0 1rem;
+}
+
+.message-detail__date {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.85rem;
+  margin-top: -0.5rem;
+}
+
+.message-detail__body {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.team-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.service-form__icon-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: #eceff1;
+  color: #455a64;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-top: 0.25rem;
+}

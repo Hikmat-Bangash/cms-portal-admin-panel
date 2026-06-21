@@ -1,0 +1,59 @@
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #3f51b5, #1a237e);
+  box-sizing: border-box;
+
+  &__card {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+  }
+
+  &__brand {
+    text-align: center;
+    margin-bottom: 1.5rem;
+
+    h1 {
+      margin: 0.5rem 0 0;
+      font-size: 1.5rem;
+    }
+
+    p {
+      color: rgba(0, 0, 0, 0.6);
+      margin: 0.25rem 0 0;
+    }
+  }
+
+  &__brand-icon {
+    font-size: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #3f51b5;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__field {
+    width: 100%;
+  }
+
+  &__submit {
+    margin-top: 0.5rem;
+    height: 44px;
+  }
+
+  &__hint {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(0, 0, 0, 0.6);
+  }
+}

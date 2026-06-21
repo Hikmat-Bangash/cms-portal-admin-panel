@@ -1,0 +1,9 @@
+<h2 mat-dialog-title>{{ data.subject }}</h2>
+<mat-dialog-content>
+  <p><strong>{{ data.name }}</strong> &lt;{{ data.email }}&gt;</p>
+  <p class="message-detail__date">{{ data.createdAt | date: 'medium' }}</p>
+  <p class="message-detail__body">{{ data.message }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-flat-button color="primary" (click)="close()">Close</button>
+</mat-dialog-actions>

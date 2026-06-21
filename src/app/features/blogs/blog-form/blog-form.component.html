@@ -1,0 +1,124 @@
+<div class="form-page">
+  <mat-card class="form-page__card">
+    <h1 class="form-page__title">{{ isEditMode ? 'Edit Blog Post' : 'New Blog Post' }}</h1>
+
+    @if (loading()) {
+      <div class="table-state">
+        <mat-spinner diameter="36" />
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" (blur)="generateSlugFromTitle()" />
+          @if (form.controls.title.invalid && form.controls.title.touched) {
+            <mat-error>Title is required (min 3 characters).</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Slug</mat-label>
+          <input matInput formControlName="slug" placeholder="my-post-title" />
+          @if (form.controls.slug.invalid && form.controls.slug.touched) {
+            <mat-error>
+              @if (form.controls.slug.hasError('required')) {
+                Slug is required.
+              } @else {
+                Use lowercase letters, numbers, and hyphens only.
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Excerpt</mat-label>
+          <textarea matInput formControlName="excerpt" rows="2"></textarea>
+          @if (form.controls.excerpt.invalid && form.controls.excerpt.touched) {
+            <mat-error>Excerpt is required (max 200 characters).</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Content</mat-label>
+          <textarea matInput formControlName="content" rows="6"></textarea>
+          @if (form.controls.content.invalid && form.controls.content.touched) {
+            <mat-error>Content is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Author</mat-label>
+            <input matInput formControlName="author" />
+            @if (form.controls.author.invalid && form.controls.author.touched) {
+              <mat-error>Author is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              @for (cat of categories; track cat) {
+                <mat-option [value]="cat">{{ cat }}</mat-option>
+              }
+            </mat-select>
+            @if (form.controls.category.invalid && form.controls.category.touched) {
+              <mat-error>Category is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              @for (s of statuses; track s) {
+                <mat-option [value]="s">{{ s }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Published Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="publishedAt" />
+            <mat-datepicker-toggle matSuffix [for]="picker" />
+            <mat-datepicker #picker />
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Image URL</mat-label>
+          <input matInput formControlName="imageUrl" placeholder="https://..." />
+          @if (form.controls.imageUrl.invalid && form.controls.imageUrl.touched) {
+            <mat-error>Image URL is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Tags</mat-label>
+          <mat-chip-grid #tagGrid>
+            @for (tag of form.controls.tags.value; track tag) {
+              <mat-chip-row (removed)="removeTag(tag)">
+                {{ tag }}
+                <button matChipRemove aria-label="Remove tag">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            }
+            <input placeholder="Add tag and press Enter" [matChipInputFor]="tagGrid" (matChipInputTokenEnd)="addTag($event)" />
+          </mat-chip-grid>
+          @if (form.controls.tags.invalid && form.controls.tags.touched) {
+            <mat-error>Add at least one tag.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancel()">Cancel</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">
+            {{ submitting() ? 'Saving...' : isEditMode ? 'Update Post' : 'Create Post' }}
+          </button>
+        </div>
+      </form>
+    }
+  </mat-card>
+</div>

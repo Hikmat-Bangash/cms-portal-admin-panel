@@ -1,0 +1,122 @@
+<div class="form-page">
+  <mat-card class="form-page__card">
+    <h1 class="form-page__title">{{ isEditMode ? 'Edit Project' : 'New Project' }}</h1>
+
+    @if (loading()) {
+      <div class="table-state">
+        <mat-spinner diameter="36" />
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" (blur)="generateSlugFromTitle()" />
+          @if (form.controls.title.invalid && form.controls.title.touched) {
+            <mat-error>Title is required (min 3 characters).</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Slug</mat-label>
+          <input matInput formControlName="slug" placeholder="my-project-title" />
+          @if (form.controls.slug.invalid && form.controls.slug.touched) {
+            <mat-error>
+              @if (form.controls.slug.hasError('required')) {
+                Slug is required.
+              } @else {
+                Use lowercase letters, numbers, and hyphens only.
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Client</mat-label>
+            <input matInput formControlName="client" />
+            @if (form.controls.client.invalid && form.controls.client.touched) {
+              <mat-error>Client is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <input matInput formControlName="category" [matAutocomplete]="auto" />
+            <mat-autocomplete #auto="matAutocomplete">
+              @for (cat of categories; track cat) {
+                <mat-option [value]="cat">{{ cat }}</mat-option>
+              }
+            </mat-autocomplete>
+            @if (form.controls.category.invalid && form.controls.category.touched) {
+              <mat-error>Category is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Short Description</mat-label>
+          <textarea matInput formControlName="shortDescription" rows="2"></textarea>
+          @if (form.controls.shortDescription.invalid && form.controls.shortDescription.touched) {
+            <mat-error>Short description is required (max 200 characters).</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Full Description</mat-label>
+          <textarea matInput formControlName="description" rows="6"></textarea>
+          @if (form.controls.description.invalid && form.controls.description.touched) {
+            <mat-error>Description is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Image URL</mat-label>
+            <input matInput formControlName="imageUrl" placeholder="https://..." />
+            @if (form.controls.imageUrl.invalid && form.controls.imageUrl.touched) {
+              <mat-error>Image URL is required.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Completed Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="completedAt" />
+            <mat-datepicker-toggle matSuffix [for]="picker" />
+            <mat-datepicker #picker />
+          </mat-form-field>
+        </div>
+
+        <mat-checkbox formControlName="featured" class="form-checkbox">Featured project</mat-checkbox>
+
+        <mat-form-field appearance="outline" class="form-field--full">
+          <mat-label>Technologies</mat-label>
+          <mat-chip-grid #techGrid>
+            @for (tech of form.controls.technologies.value; track tech) {
+              <mat-chip-row (removed)="removeTechnology(tech)">
+                {{ tech }}
+                <button matChipRemove aria-label="Remove technology">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            }
+            <input
+              placeholder="Add technology and press Enter"
+              [matChipInputFor]="techGrid"
+              (matChipInputTokenEnd)="addTechnology($event)"
+            />
+          </mat-chip-grid>
+          @if (form.controls.technologies.invalid && form.controls.technologies.touched) {
+            <mat-error>Add at least one technology.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancel()">Cancel</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">
+            {{ submitting() ? 'Saving...' : isEditMode ? 'Update Project' : 'Create Project' }}
+          </button>
+        </div>
+      </form>
+    }
+  </mat-card>
+</div>

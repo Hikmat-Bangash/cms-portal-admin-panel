@@ -1,0 +1,41 @@
+<div class="dashboard">
+  <h1 class="dashboard__title">Dashboard</h1>
+
+  @if (loading()) {
+    <div class="dashboard__loading">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else {
+    <div class="dashboard__grid">
+      @for (card of statCards(); track card.label) {
+        <a [routerLink]="card.route" class="dashboard__card-link">
+          <mat-card class="dashboard__card">
+            <mat-icon class="dashboard__card-icon" [style.color]="card.color">{{ card.icon }}</mat-icon>
+            <div class="dashboard__card-value">{{ card.value }}</div>
+            <div class="dashboard__card-label">{{ card.label }}</div>
+          </mat-card>
+        </a>
+      }
+    </div>
+
+    <mat-card class="dashboard__recent">
+      <div class="dashboard__recent-header">
+        <h2>Recent Messages</h2>
+        <a mat-button color="primary" routerLink="/messages">View All</a>
+      </div>
+      @if (stats()?.recentMessages?.length) {
+        <mat-nav-list>
+          @for (msg of stats()?.recentMessages; track msg.id) {
+            <a mat-list-item routerLink="/messages" [class.dashboard__unread]="!msg.read">
+              <mat-icon matListItemIcon>{{ msg.read ? 'mail_outline' : 'mark_email_unread' }}</mat-icon>
+              <span matListItemTitle>{{ msg.name }} — {{ msg.subject }}</span>
+              <span matListItemLine>{{ msg.message }}</span>
+            </a>
+          }
+        </mat-nav-list>
+      } @else {
+        <p class="dashboard__empty">No messages yet.</p>
+      }
+    </mat-card>
+  }
+</div>

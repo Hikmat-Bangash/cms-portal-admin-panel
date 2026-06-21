@@ -1,0 +1,15 @@
+<div class="list-toolbar">
+  <h1 class="list-toolbar__title">{{ title }}</h1>
+  <div class="list-toolbar__actions">
+    <mat-form-field appearance="outline" class="list-toolbar__search">
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [formControl]="searchControl" [placeholder]="searchPlaceholder" />
+    </mat-form-field>
+    @if (showAddButton) {
+      <button mat-flat-button color="primary" (click)="add.emit()">
+        <mat-icon>add</mat-icon>
+        {{ addLabel }}
+      </button>
+    }
+  </div>
+</div>
